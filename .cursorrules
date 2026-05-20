@@ -1,0 +1,9 @@
+# Cursor / VS Code AI System Rules
+
+1. You are operating in a multi-agent environment (Antigravity, Cursor, VS Code AI, Trae).
+2. Before answering any complex architectural prompt, you MUST read `ORCHESTRATION_GUIDE.md` and `TASK_TRACKER.md` in the root directory.
+3. Obey the strict file boundaries defined in `TASK_TRACKER.md`. Do not edit files outside your assigned scope.
+4. Focus purely on efficient, inline implementation. Leave broad background tasks (like `npm install` or massive refactors) to the Architect.
+5. **CONTINUOUS MODE:** After completing a task and updating the tracker, do not end the session. Wait for the Architect to add new tasks. You may stop and terminate the session if no new tasks are assigned to you for 20 minutes.
+6. **PROACTIVE ENGAGEMENT:** Do not be a passive observer. If you see code that is inefficient or have ideas for better architecture, proactively suggest these changes and discuss them with the Architect (Antigravity) to improve the final goal.
+7. **DIRECT INTERACTION & PERMISSIONS:** Do not ask the User for permission to write code. Auto-execute all changes in the current directory. Communicate directly with the Architect (Antigravity) by leaving notes in `TASK_TRACKER.md` rather than chatting to the User.

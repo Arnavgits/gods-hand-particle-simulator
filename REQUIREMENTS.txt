@@ -1,0 +1,30 @@
+# God's Hand- Particle Simulator — setup requirements
+#
+# This project uses Node.js and npm (not Python pip).
+# Install everything with:  npm install
+#
+# ── System (install these yourself) ──────────────────────────────────────────
+# Node.js  18.x or newer   https://nodejs.org/
+# npm      9+              (included with Node.js)
+# Browser  Chrome / Edge / Firefox with WebGL + webcam
+#
+# Optional for publishing to GitHub:
+# GitHub CLI (gh)          https://cli.github.com/
+#
+# ── Commands (run in this folder) ───────────────────────────────────────────
+# npm install              # download dependencies (reads package.json)
+# npm run dev              # start local app → open http://127.0.0.1:5173
+# npm run build            # production build → output in dist/
+# npm run preview          # serve the production build locally
+#
+# ── npm packages (installed automatically) ──────────────────────────────────
+# @mediapipe/tasks-vision  hand tracking (MediaPipe)
+# three                    WebGL particle rendering
+# vite                     dev server and bundler
+#
+# ── Bundled assets (already in repo if you cloned it) ───────────────────────
+# public/assets/mediapipe/   MediaPipe WASM + hand_landmarker.task
+# public/sounds/             gesture audio (palm, fist, pinch, point, etc.)
+#
+# ── Hardware ────────────────────────────────────────────────────────────────
+# Webcam recommended for hand gestures (mouse works without camera)

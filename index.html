@@ -1,0 +1,129 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>God's Hand- Particle Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main id="app">
+      <canvas
+        id="skeletonOverlay"
+        aria-hidden="true"
+        width="1920"
+        height="1080"
+      ></canvas>
+      <canvas id="stage" aria-label="Gesture controlled particle canvas"></canvas>
+      <video id="camera" playsinline muted></video>
+
+      <aside class="glass-dock" aria-label="Session status">
+        <div class="glass-dock__brand">
+          <span class="eyebrow">Local gesture lab</span>
+          <h1>God's Hand- Particle Simulator</h1>
+        </div>
+        <div class="status-chips">
+          <div class="chip">
+            <span>Camera</span>
+            <strong id="cameraStatus">Idle</strong>
+          </div>
+          <div class="chip">
+            <span>Gesture</span>
+            <strong id="gestureStatus">None</strong>
+          </div>
+          <div class="chip">
+            <span>Particles</span>
+            <strong id="particleStatus">0</strong>
+          </div>
+        </div>
+      </aside>
+
+      <aside class="glass-panel" aria-label="Simulation controls">
+        <div class="glass-panel__shine" aria-hidden="true"></div>
+        <header class="glass-panel__head">
+          <div>
+            <p class="glass-panel__label">Live physics</p>
+            <h2 class="glass-panel__title">Field controls</h2>
+          </div>
+          <span class="glass-panel__badge" id="modeBadge">Sculpt</span>
+        </header>
+
+        <div class="glass-panel__body">
+          <div class="slider-field">
+            <div class="slider-field__row">
+              <label for="density">Particle density</label>
+              <output id="densityValue" for="density">3600</output>
+            </div>
+            <input
+              id="density"
+              type="range"
+              min="1200"
+              max="7000"
+              step="200"
+              value="3600"
+              aria-valuemin="1200"
+              aria-valuemax="7000"
+            />
+            <p class="slider-field__hint">Higher counts are heavier on the GPU.</p>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-field__row">
+              <label for="speed">Simulation speed</label>
+              <output id="speedValue" for="speed">1.0×</output>
+            </div>
+            <input
+              id="speed"
+              type="range"
+              min="25"
+              max="220"
+              step="5"
+              value="100"
+              aria-valuemin="25"
+              aria-valuemax="220"
+            />
+            <p class="slider-field__hint">Scales the integration timestep for the whole field.</p>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-field__row">
+              <label for="mode">Interaction mode</label>
+              <output id="modeValue" for="mode">Sculpt</output>
+            </div>
+            <input id="mode" type="range" min="0" max="1" step="1" value="0" aria-valuetext="Sculpt" />
+            <div class="mode-ticks" aria-hidden="true">
+              <span>Sculpt</span>
+              <span>Orbit</span>
+            </div>
+          </div>
+
+          <div class="slider-field select-field">
+            <div class="slider-field__row">
+              <label for="colorTheme">Color theme</label>
+            </div>
+            <select id="colorTheme" class="glass-select" aria-label="Particle color theme">
+              <option value="Cyberpunk" selected>Cyberpunk</option>
+              <option value="Fire">Fire</option>
+              <option value="Matrix">Matrix</option>
+              <option value="Ocean">Ocean</option>
+            </select>
+            <p class="slider-field__hint">Recolors the field and backdrop instantly.</p>
+          </div>
+
+          <button id="cameraToggle" class="glass-cta" type="button">Start camera</button>
+          <button id="snapshotToggle" class="glass-cta glass-cta--secondary" type="button">Take snapshot</button>
+        </div>
+      </aside>
+
+      <section class="hint" aria-live="polite">
+        <span id="hintText">Start the camera, then open your palm, make a fist, pinch, or swipe.</span>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

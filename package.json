@@ -1,0 +1,21 @@
+{
+  "name": "gods-hand-particle-simulator",
+  "version": "0.1.0",
+  "description": "God's Hand - Particle Simulator — gesture-controlled WebGL particle field",
+  "private": false,
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "latest",
+    "three": "^0.184.0",
+    "vite": "^6.4.2"
+  }
+}
